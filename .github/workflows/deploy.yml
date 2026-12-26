@@ -47,4 +47,9 @@ jobs:
           ECLYRA_API_BASE: ${{ github.event.inputs.eclyra_api_base }}
           DEPLOY_DEMO: '1'
           DEPLOY_PROD: ${{ github.event.inputs.deploy_prod || '0' }}
-        run: python3 scripts/deploy.py
+        run: |
+          if [ -z "$GRAFANA_URL" ] || [ -z "$GRAFANA_SA_TOKEN" ]; then
+            echo "::notice::GRAFANA_URL / GRAFANA_SA_TOKEN secrets not set - skipping provisioning"
+            exit 0
+          fi
+          python3 scripts/deploy.py
