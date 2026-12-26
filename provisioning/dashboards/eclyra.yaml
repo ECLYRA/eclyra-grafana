@@ -1,0 +1,14 @@
+# Provision the Eclyra dashboards from JSON files.
+apiVersion: 1
+
+providers:
+  - name: Eclyra
+    orgId: 1
+    folder: Eclyra
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 10
+    allowUiUpdates: true
+    options:
+      path: /var/lib/grafana/dashboards
+      foldersFromFilesStructure: false

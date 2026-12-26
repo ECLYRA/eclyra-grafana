@@ -1,0 +1,35 @@
+# Provisioned Eclyra datasource (Infinity) for Grafana.
+#
+# The FREE path uses the Infinity datasource (yesoreyeram-infinity-datasource,
+# Grafana-Catalog-signed) pointed at the Eclyra REST API.
+#
+# For the local docker-compose lab this points at the synthetic "Demo Shop" mock.
+# For a REAL Eclyra deployment:
+#   * set url / the dashboard `eclyra_url` variable to your Eclyra API base
+#   * add a Bearer token under secureJsonData.bearerToken (Pro / §2.0 auth token)
+#     and set jsonData.auth_method: bearerToken
+#   * NEVER commit the token — inject it via env (see ${ECLYRA_API_TOKEN}).
+apiVersion: 1
+
+deleteDatasources:
+  - name: Eclyra
+    orgId: 1
+
+datasources:
+  - name: Eclyra
+    uid: eclyra-infinity
+    type: yesoreyeram-infinity-datasource
+    access: proxy
+    isDefault: true
+    editable: true
+    jsonData:
+      # Restrict which hosts this datasource may call (SSRF hardening). The mock
+      # + your Eclyra host. Empty list = allow all (dev only).
+      allowedHosts:
+        - http://eclyra-mock:8080
+        - http://localhost:8080
+      tlsSkipVerify: false
+      # Uncomment for a real Eclyra Pro backend with a Bearer token:
+      # auth_method: bearerToken
+    # secureJsonData:
+    #   bearerToken: ${ECLYRA_API_TOKEN}

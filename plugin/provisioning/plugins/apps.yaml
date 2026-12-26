@@ -1,0 +1,11 @@
+apiVersion: 1
+
+apps:
+  - type: 'eclyra-securityposture-app'
+    org_id: 1
+    org_name: 'eclyra'
+    disabled: false
+    jsonData:
+      apiUrl: http://default-url.com
+    secureJsonData:
+      apiKey: secret-key
